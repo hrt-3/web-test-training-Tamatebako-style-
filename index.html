@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>webテスト対策（玉手箱形式）｜言語・英語・計数（図表の読み取り）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ヘッダー -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="brand-badge">webテスト対策（玉手箱形式）</span>
+        <h1 class="app-title" id="app-title">読解トレーナー</h1>
+      </div>
+      <div class="header-right" id="header-status">
+        <!-- テスト中のみタイマー・進捗を表示 -->
+      </div>
+    </header>
+
+    <!-- 1. ホーム / モード選択画面 -->
+    <main id="screen-home" class="screen active">
+      <!-- 科目切り替えタブ -->
+      <nav class="subject-switcher" aria-label="科目の選択">
+        <button class="subject-tab active" data-subject="japanese" type="button">
+          <span class="subject-tab-title">言語｜論理的読解（GAB形式）</span>
+          <span class="subject-tab-meta">8長文・32問・15分・3択</span>
+        </button>
+        <button class="subject-tab" data-subject="english" type="button">
+          <span class="subject-tab-title">英語｜長文読解（IMAGES形式）</span>
+          <span class="subject-tab-meta">8長文・24問・10分・5択</span>
+        </button>
+        <button class="subject-tab" data-subject="numerical" type="button">
+          <span class="subject-tab-title">計数｜図表の読み取り</span>
+          <span class="subject-tab-meta">29問・15分・5択（1問1図表）</span>
+        </button>
+      </nav>
+
+      <section id="hero-card" class="hero-card">
+        <div id="hero-badge" class="hero-badge">言語分野｜GAB形式（論理的読解）</div>
+        <h2 id="hero-title">本番と同じ「8長文・32問・15分」で<br>論理的読解力を徹底攻略</h2>
+        <p id="hero-desc" class="hero-desc">
+          長文の内容に対して、各設問が<strong>「A：正しい」「B：誤っている」「C：判断できない」</strong>のいずれに該当するかを判定します。
+          本番は1問あたり約28秒のスピード勝負です。時間配分と「BとCの見分け方」を体得しましょう。
+        </p>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span class="spec-label">問題数</span>
+            <span id="spec-questions" class="spec-value">32問 <small>(8長文 × 各4問)</small></span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">制限時間</span>
+            <span id="spec-time" class="spec-value">15分 <small>(1問あたり約28秒)</small></span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">解答形式</span>
+            <span id="spec-format" class="spec-value">3択 <small>(A / B / C)</small></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="mode-grid">
+        <article class="mode-card primary">
+          <div class="mode-tag">本番シミュレーション</div>
+          <h3 id="exam-mode-title">本番モード（15分・32問）</h3>
+          <p id="exam-mode-desc">実際の玉手箱形式と同じ制限時間15分で32問に挑戦します。終了後にスコア・弱点傾向・全問解説を確認できます。</p>
+          <div class="mode-options">
+            <p id="exam-mode-note" class="mode-note">毎回、全ストックから8長文をランダム抽選し、各長文の設問プールから4問をランダム出題します。</p>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-strict-nav" />
+              <span>前の問題に戻れない設定にする（厳格モード）</span>
+            </label>
+          </div>
+          <button id="btn-start-exam" class="btn btn-primary btn-lg">本番モードを開始する</button>
+        </article>
+
+        <article class="mode-card">
+          <div class="mode-tag">じっくり対策</div>
+          <h3 id="practice-mode-title">練習モード（1長文ずつ / 解説付き）</h3>
+          <p id="practice-mode-desc">時間無制限で、1問ごとに正解と論理的根拠を確認しながら進められます。苦手な長文テーマの克服に最適です。</p>
+          <div class="practice-select-wrap">
+            <label id="label-select-passage" for="select-passage">長文を選択：</label>
+            <select id="select-passage" class="select-input">
+              <option value="random">ランダムに8長文</option>
+            </select>
+            <label id="label-select-count" for="select-count">1長文あたりの設問数：</label>
+            <select id="select-count" class="select-input">
+              <option value="default">4問（ランダム抽出）</option>
+              <option value="all">全問</option>
+            </select>
+          </div>
+          <button id="btn-start-practice" class="btn btn-secondary btn-lg">練習モードを開始する</button>
+        </article>
+      </section>
+
+      <section class="tips-section">
+        <div class="tips-header">
+          <h3 id="tips-title">webテスト対策（玉手箱形式）「論理的読解」攻略のポイント</h3>
+          <button id="btn-view-history" class="btn btn-ghost btn-sm">過去の成績を見る</button>
+        </div>
+        <div id="tips-grid" class="tips-grid">
+          <div class="tip-card">
+            <span class="tip-choice badge-a">A：論理的に正しい</span>
+            <p>本文に書かれている内容そのもの、または本文の記述から確実に導き出せる内容（言い換えを含む）。</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-choice badge-b">B：論理的に誤っている</span>
+            <p>本文の内容と明確に矛盾する記述。「すべて」「必ず」「〜だけ」などの極端な限定表現に注意。</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-choice badge-c">C：判断できない</span>
+            <p>本文に言及がない情報、因果関係の飛躍、一般常識では正しくても本文に根拠がない記述。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="disclaimer-section" aria-label="本アプリについてと免責事項">
+        <div class="disclaimer-block">
+          <h3>本アプリについて</h3>
+          <p>
+            本アプリは、就職活動等の <strong>webテスト対策（玉手箱形式：言語・英語・計数）</strong> を想定して制作された個人開発の練習用ツールです。
+            時間配分や解答形式に慣れることを目的としています。学習履歴はお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーへ送信されることはありません。
+          </p>
+        </div>
+        <div class="disclaimer-block">
+          <h3>免責事項</h3>
+          <ul class="disclaimer-list">
+            <li>
+              <strong>AI生成コンテンツ・正確性について：</strong>
+              本アプリに掲載されている長文・図表・設問・解説などの問題コンテンツはすべて生成AIによって作成された架空のオリジナル問題です。<strong>事実ではない情報や架空の統計データ、論理的・計算上の誤りが含まれている場合があります。</strong>内容の正確性・完全性・最新性について保証するものではありません。
+            </li>
+            <li>
+              <strong>非公式・商標について：</strong>
+              本アプリは個人制作の非公式ツールであり、日本エス・エイチ・エル株式会社（日本SHL社）およびその他一切の試験実施団体・企業とは関係ありません。「玉手箱」「GAB」「IMAGES」などの名称は、各社の登録商標または商標です。
+            </li>
+            <li>
+              <strong>利用上の責任・その他：</strong>
+              本アプリの利用によって実際の試験結果や選考の合格を保証するものではありません。本アプリの利用または利用不能によって生じた損害・トラブルについて、制作者は一切の責任を負いかねます。また、掲載内容や機能は予告なく変更・公開停止する場合があります。
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- 2. テスト・練習実行画面（本番再現・1画面完結レイアウト） -->
+    <main id="screen-quiz" class="screen screen-quiz-exam">
+      <!-- 設問番号・指示文・コンパクト操作行 -->
+      <div class="exam-top-row">
+        <div class="exam-top-left">
+          <span id="quiz-question-indicator" class="exam-q-num">問 1</span>
+          <span id="exam-instruction" class="exam-instruction">次の文章を読み、設問文1つ1つについて以下のA、B、Cのいずれにあたるか答えなさい。</span>
+        </div>
+        <div class="exam-top-right">
+          <span id="quiz-mode-badge" class="exam-meta-pill">本番</span>
+          <span id="quiz-passage-indicator" class="exam-meta-text">長文 1/8</span>
+          <span id="question-sub-label" class="exam-meta-text">設問 1/4</span>
+          <span id="passage-category" class="exam-meta-text"></span>
+          <div class="font-controls">
+            <button id="btn-font-dec" class="icon-btn" title="文字を小さく">A-</button>
+            <button id="btn-font-inc" class="icon-btn" title="文字を大きく">A+</button>
+          </div>
+          <button id="btn-flag-question" class="flag-btn" title="後で見直すマークを付ける">⚑</button>
+          <button id="btn-toggle-nav" class="icon-btn">一覧</button>
+          <button id="btn-finish-early" class="icon-btn icon-btn-danger">終了</button>
+        </div>
+      </div>
+
+      <!-- 1. 文章ボックス -->
+      <section class="exam-passage-box" aria-label="文章">
+        <div id="passage-title" class="exam-passage-title"></div>
+        <div id="passage-body" class="exam-passage-body"></div>
+      </section>
+
+      <!-- 2. 問題ボックス -->
+      <section class="exam-statement-box" aria-label="問題">
+        <div id="question-statement" class="exam-statement-text"></div>
+      </section>
+
+      <!-- 3. 選択肢リスト -->
+      <section class="exam-choices-wrap" aria-label="選択肢">
+        <div id="exam-choices-list" class="exam-choices-list" role="radiogroup" aria-label="解答選択肢">
+          <!-- JSで動的に描画（言語：3択 / 英語：5択） -->
+        </div>
+
+        <!-- 練習モード用：即時解説パネル -->
+        <div id="practice-feedback" class="practice-feedback hidden"></div>
+      </section>
+
+      <!-- 4. 回答の進捗バー ＋ 5. 制限時間のバー ＋ 次へ進むボタン -->
+      <section class="exam-bottom-panel" aria-label="進捗と制限時間">
+        <div class="exam-bars-col">
+          <div class="exam-bar-row">
+            <span class="exam-bar-label">回答数</span>
+            <span id="quiz-progress-text" class="exam-bar-value">0/32 問</span>
+            <div class="exam-bar-track">
+              <div id="quiz-progress-bar" class="exam-bar-fill"></div>
+            </div>
+          </div>
+          <div class="exam-bar-row">
+            <span id="quiz-timer-label" class="exam-bar-label">時間</span>
+            <span id="quiz-timer-text" class="exam-bar-value">残り 15:00</span>
+            <div class="exam-bar-track">
+              <div id="quiz-timer-bar" class="exam-bar-fill exam-timer-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="exam-nav-col">
+          <button id="btn-prev-q" class="exam-btn-prev">前へ</button>
+          <button id="btn-next-q" class="exam-btn-next">次へ進む</button>
+        </div>
+      </section>
+
+      <!-- 最下部の注意書き行 -->
+      <div class="exam-footer-notes">
+        <span id="exam-note-left" class="exam-note-red">制限時間は 15 分です。</span>
+        <span id="exam-note-right" class="exam-note-right">ショートカット：[A/B/C] または [1/2/3] で選択、[Enter] で次へ</span>
+      </div>
+
+      <!-- 問題一覧ドロワー/モーダル -->
+      <div id="nav-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="nav-modal-title">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3 id="nav-modal-title">問題一覧・解答状況</h3>
+            <button id="btn-close-nav" class="icon-btn">✕</button>
+          </div>
+          <div class="nav-legend">
+            <span><i class="dot dot-answered"></i> 解答済み</span>
+            <span><i class="dot dot-unanswered"></i> 未解答</span>
+            <span><i class="dot dot-flagged"></i> 見直しマーク</span>
+          </div>
+          <div id="nav-grid" class="nav-grid"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 3. 結果・分析・解説画面 -->
+    <main id="screen-result" class="screen">
+      <div class="result-header-bar">
+        <div>
+          <span id="result-subject-badge" class="brand-badge">結果レポート</span>
+          <h2 id="result-title">テスト結果と論理分析</h2>
+        </div>
+        <div class="result-actions">
+          <button id="btn-retry-wrong" class="btn btn-secondary">間違えた問題だけ復習</button>
+          <button id="btn-back-home" class="btn btn-outline">トップへ戻る</button>
+        </div>
+      </div>
+
+      <!-- サマリーカード -->
+      <section class="summary-grid">
+        <div class="summary-card accent">
+          <span class="summary-label">正答数 / 正答率</span>
+          <div class="summary-main">
+            <span id="res-score">0</span><small id="res-total">/ 32問</small>
+          </div>
+          <div id="res-accuracy" class="summary-sub">正答率 0%</div>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">所要時間</span>
+          <div class="summary-main" id="res-time">00:00</div>
+          <div id="res-pace" class="summary-sub">1問平均 0秒</div>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">評価ランク</span>
+          <div class="summary-main" id="res-rank">-</div>
+          <div id="res-rank-comment" class="summary-sub">-</div>
+        </div>
+      </section>
+
+      <!-- 弱点分析（選択肢別または設問タイプ別・長文別） -->
+      <section class="analysis-grid">
+        <div class="analysis-card">
+          <h3 id="analysis-left-title">選択肢別（A / B / C）正答率と誤答傾向</h3>
+          <div id="res-choice-breakdown" class="breakdown-list"></div>
+          <div id="res-tendency-advice" class="advice-box"></div>
+        </div>
+        <div class="analysis-card">
+          <h3 id="analysis-right-title">長文テーマ別 正答率</h3>
+          <div id="res-passage-breakdown" class="breakdown-list"></div>
+        </div>
+      </section>
+
+      <!-- 全問解説フィルター＆一覧 -->
+      <section class="review-section">
+        <div class="review-header">
+          <h3>全問解説・振り返り</h3>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">すべて</button>
+            <button class="filter-tab" data-filter="wrong">不正解のみ</button>
+            <button class="filter-tab" data-filter="flagged">マーク付き</button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </section>
+    </main>
+
+    <!-- 4. 過去の成績モーダル -->
+    <div id="history-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content modal-lg">
+        <div class="modal-header">
+          <h3 id="history-modal-title">過去の学習履歴</h3>
+          <button id="btn-close-history" class="icon-btn">✕</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+        <div class="modal-footer">
+          <button id="btn-clear-history" class="btn btn-danger-outline btn-sm">履歴をすべて削除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 言語（論理的読解）問題データ -->
+  <script src="data/passages_1.js"></script>
+  <script src="data/passages_2.js"></script>
+  <script src="data/passages_3.js"></script>
+  <script src="data/passages_4.js"></script>
+  <script src="data/passages_5.js"></script>
+  <script src="data/passages_6.js"></script>
+
+  <!-- 英語（長文読解）問題データ -->
+  <script src="data/english_passages_1.js"></script>
+  <script src="data/english_passages_2.js"></script>
+  <script src="data/english_passages_3.js"></script>
+  <script src="data/english_passages_4.js"></script>
+
+  <!-- 計数（図表の読み取り）動的生成エンジン -->
+  <script src="data/charts_generator.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
